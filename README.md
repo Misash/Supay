@@ -21,7 +21,11 @@
 ## Usage
 
 ```rust
+# run main 
 cargo run
+
+# run exammples
+cargo run --bin <script_name>
 ```
 
 ## License
