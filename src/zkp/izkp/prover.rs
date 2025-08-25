@@ -1,19 +1,18 @@
 use num_bigint::BigInt;
 use crate::utils::module;
 
-pub fn commitment -> BigInt(
+pub fn commitment(
     random_number: &BigInt,
     generator: &BigInt, 
     prime: &BigInt) -> BigInt {
-    module(&generator.pow(random_number), prime)
+    module(&generator.modpow(random_number, prime), prime)
 }
 
 
-pub fn generate_proof -> BigInt(
-    generator: &BigInt, 
+pub fn generate_proof(
     prime: &BigInt,
     random_number: &BigInt, 
     challenge: &BigInt,
     secret: &BigInt) -> BigInt {
-    module(&random_number - challenge * secret, prime);
+    module(&(random_number - challenge * secret), prime)
 }
