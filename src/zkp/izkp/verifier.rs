@@ -1,8 +1,5 @@
 use num_bigint::BigInt;
-use crate::utils::module;
-use rand::Rng;
-
-
+use crate::utils::{module, random_bigint};
 
 pub fn verify_proof(
     commitment: &BigInt,
@@ -18,7 +15,5 @@ pub fn verify_proof(
 
 pub fn generate_challenge(
     prime: &BigInt) -> BigInt {
-    let max_u32 = u32::MAX as u64;
-    let random_u32 = rand::thread_rng().gen_range(0..max_u32);
-    module(&BigInt::from(random_u32), prime)
+    random_bigint(prime)
 }

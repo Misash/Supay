@@ -1,5 +1,5 @@
 use num_bigint::BigInt;
-use crate::utils::module;
+use crate::utils::{module, random_bigint};
 
 pub fn commitment(
     random_number: &BigInt,
@@ -14,5 +14,15 @@ pub fn generate_proof(
     random_number: &BigInt, 
     challenge: &BigInt,
     secret: &BigInt) -> BigInt {
-    module(&(random_number - challenge * secret), prime)
+    let phi = prime - BigInt::from(1);
+    module(&(random_number - challenge * secret), &phi)
+}
+
+
+pub fn generate_random_number(prime: &BigInt) -> BigInt {
+    let mut r = random_bigint(prime);
+    if r == BigInt::from(0) {
+        r = BigInt::from(1);
+    }
+    r
 }
